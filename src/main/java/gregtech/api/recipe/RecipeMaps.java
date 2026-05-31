@@ -1335,6 +1335,31 @@ public final class RecipeMaps {
             return ret;
         })
         .build();
+    public static final RecipeMap<RecipeMapBackend> microblockCutterRecipes = RecipeMapBuilder
+        .of("gt.recipe.microblockcutter")
+        .maxIO(2, 1, 0, 0)
+        .minInputs(2, 0)
+        .slotOverlays((index, isFluid, isOutput, isSpecial) -> {
+            if (isFluid) {
+                return null;
+            }
+            if (isOutput) {
+                return GTUITextures.OVERLAY_SLOT_CUTTER_SLICED;
+            }
+            return index == 0 ? GTUITextures.OVERLAY_SLOT_BOX : GTUITextures.OVERLAY_SLOT_CIRCUIT;
+        })
+        .slotOverlaysMUI2((index, isFluid, isOutput, isSpecial) -> {
+            if (isFluid) {
+                return null;
+            }
+            if (isOutput) {
+                return GTGuiTextures.OVERLAY_SLOT_CUTTER_SLICED;
+            }
+            return index == 0 ? GTGuiTextures.OVERLAY_SLOT_BLOCK_STANDARD : GTGuiTextures.OVERLAY_SLOT_CIRCUIT;
+        })
+        .progressBar(GTUITextures.PROGRESSBAR_CUT)
+        .progressBarMUI2(GTGuiTextures.PROGRESSBAR_CUT)
+        .build();
     public static final RecipeMap<RecipeMapBackend> extruderRecipes = RecipeMapBuilder.of("gt.recipe.extruder")
         .maxIO(2, 1, 0, 0)
         .minInputs(2, 0)

@@ -35,6 +35,7 @@ import static gregtech.api.recipe.RecipeMaps.hammerRecipes;
 import static gregtech.api.recipe.RecipeMaps.laserEngraverRecipes;
 import static gregtech.api.recipe.RecipeMaps.latheRecipes;
 import static gregtech.api.recipe.RecipeMaps.maceratorRecipes;
+import static gregtech.api.recipe.RecipeMaps.microblockCutterRecipes;
 import static gregtech.api.recipe.RecipeMaps.microwaveRecipes;
 import static gregtech.api.recipe.RecipeMaps.mixerRecipes;
 import static gregtech.api.recipe.RecipeMaps.oreWasherRecipes;
@@ -181,6 +182,7 @@ import gregtech.common.tileentities.machines.multi.MTEIndustrialForgeHammer;
 import gregtech.common.tileentities.machines.multi.MTEIndustrialFormingPress;
 import gregtech.common.tileentities.machines.multi.MTEIndustrialLaserEngraver;
 import gregtech.common.tileentities.machines.multi.MTEIndustrialMacerator;
+import gregtech.common.tileentities.machines.multi.MTEIndustrialMicroblockCutter;
 import gregtech.common.tileentities.machines.multi.MTEIndustrialMixer;
 import gregtech.common.tileentities.machines.multi.MTEIndustrialMolecularTransformer;
 import gregtech.common.tileentities.machines.multi.MTEIndustrialPackager;
@@ -966,6 +968,12 @@ public class LoaderMetaTileEntities implements Runnable { // TODO CHECK CIRCUIT 
                 IndustrialCuttingMachine.ID,
                 "industrialcuttingmachine.controller.tier.01",
                 "Industrial Cutting Factory").getStackForm(1L));
+
+        ItemList.IndustrialMicroblockCutter.set(
+            new MTEIndustrialMicroblockCutter(
+                IndustrialMicroblockCutter.ID,
+                "industrialmicroblockcutter.controller.tier.single",
+                "Industrial Microblock Cutting Factory").getStackForm(1L));
 
         ItemList.IndustrialFormingPress.set(
             new MTEIndustrialFormingPress(
@@ -4183,6 +4191,48 @@ public class LoaderMetaTileEntities implements Runnable { // TODO CHECK CIRCUIT 
                 .setSound(SoundResource.GTCEU_LOOP_CUT)
                 .setOverlays("CUTTER")
                 .setFluidSlots(true, false)
+                .build()
+                .getStackForm(1L));
+
+        ItemList.Machine_LV_MicroblockCutter.set(
+            MTEBasicMachineWithRecipeBuilder.builder(MICROBLOCK_CUTTER_LV.ID)
+                .setName("basicmachine.microblockcutter.tier.01", "Basic Microblock Cutting Machine")
+                .setTier(1)
+                .setDescription(
+                    new String[] { "Cuts Forge Microblocks directly from full blocks",
+                        "Use programmed circuits to select the target shape" })
+                .setRecipes(microblockCutterRecipes)
+                .setSlotsCount(2, 1)
+                .setSound(SoundResource.GTCEU_LOOP_CUT)
+                .setOverlays("MICROBLOCKCUTTER")
+                .build()
+                .getStackForm(1L));
+
+        ItemList.Machine_MV_MicroblockCutter.set(
+            MTEBasicMachineWithRecipeBuilder.builder(MICROBLOCK_CUTTER_MV.ID)
+                .setName("basicmachine.microblockcutter.tier.02", "Advanced Microblock Cutting Machine")
+                .setTier(2)
+                .setDescription(
+                    new String[] { "Cuts Forge Microblocks directly from full blocks",
+                        "Use programmed circuits to select the target shape" })
+                .setRecipes(microblockCutterRecipes)
+                .setSlotsCount(2, 1)
+                .setSound(SoundResource.GTCEU_LOOP_CUT)
+                .setOverlays("MICROBLOCKCUTTER")
+                .build()
+                .getStackForm(1L));
+
+        ItemList.Machine_HV_MicroblockCutter.set(
+            MTEBasicMachineWithRecipeBuilder.builder(MICROBLOCK_CUTTER_HV.ID)
+                .setName("basicmachine.microblockcutter.tier.03", "Advanced Microblock Cutting Machine II")
+                .setTier(3)
+                .setDescription(
+                    new String[] { "Cuts Forge Microblocks directly from full blocks",
+                        "Use programmed circuits to select the target shape" })
+                .setRecipes(microblockCutterRecipes)
+                .setSlotsCount(2, 1)
+                .setSound(SoundResource.GTCEU_LOOP_CUT)
+                .setOverlays("MICROBLOCKCUTTER")
                 .build()
                 .getStackForm(1L));
 

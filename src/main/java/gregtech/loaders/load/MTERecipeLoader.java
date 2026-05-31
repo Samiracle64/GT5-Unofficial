@@ -69,6 +69,7 @@ public class MTERecipeLoader implements Runnable {
         registerChemicalReactor();
         registerCircuitAssembler();
         registerCuttingMachine();
+        registerMicroblockCuttingMachine();
         registerDistillery();
         registerElectricFurnace();
         registerElectrolyser();
@@ -598,6 +599,38 @@ public class MTERecipeLoader implements Runnable {
                 MTEBasicMachineWithRecipe.X.GLASS, 'B', OreDictNames.craftingDiamondBlade },
             5);
 
+    }
+
+    private static void registerMicroblockCuttingMachine() {
+        GTModHandler.addMachineCraftingRecipe(
+            ItemList.Machine_LV_MicroblockCutter.get(1),
+            new Object[] { "WCG", "SMB", "CWE", 'M', MTEBasicMachineWithRecipe.X.HULL, 'E',
+                MTEBasicMachineWithRecipe.X.MOTOR, 'S', MTEBasicMachineWithRecipe.X.CONVEYOR, 'C',
+                MTEBasicMachineWithRecipe.X.CIRCUIT, 'W', MTEBasicMachineWithRecipe.X.WIRE, 'G',
+                MTEBasicMachineWithRecipe.X.GLASS, 'B', OreDictNames.craftingDiamondBlade },
+            1);
+
+        GTModHandler.addMachineCraftingRecipe(
+            ItemList.Machine_MV_MicroblockCutter.get(1),
+            new Object[] { "WCG", "SMB", "CWE", 'M', MTEBasicMachineWithRecipe.X.HULL, 'E',
+                MTEBasicMachineWithRecipe.X.MOTOR, 'S', MTEBasicMachineWithRecipe.X.CONVEYOR, 'C',
+                MTEBasicMachineWithRecipe.X.CIRCUIT, 'W', MTEBasicMachineWithRecipe.X.WIRE, 'G',
+                MTEBasicMachineWithRecipe.X.GLASS, 'B', OreDictNames.craftingDiamondBlade },
+            2);
+
+        GTModHandler.addMachineCraftingRecipe(
+            ItemList.Machine_HV_MicroblockCutter.get(1),
+            new Object[] { "WCG", "SMB", "CWE", 'M', MTEBasicMachineWithRecipe.X.HULL, 'E',
+                MTEBasicMachineWithRecipe.X.MOTOR, 'S', MTEBasicMachineWithRecipe.X.CONVEYOR, 'C',
+                MTEBasicMachineWithRecipe.X.CIRCUIT, 'W', MTEBasicMachineWithRecipe.X.WIRE, 'G',
+                MTEBasicMachineWithRecipe.X.GLASS, 'B', OreDictNames.craftingDiamondBlade },
+            3);
+
+        GTModHandler.addCraftingRecipe(
+            ItemList.IndustrialMicroblockCutter.get(1),
+            GTModHandler.RecipeBits.BUFFERED,
+            new Object[] { "PCP", "WMW", "PCP", 'P', OrePrefixes.plate.get(Materials.Steel), 'C', "circuitData", 'W',
+                OrePrefixes.wireFine.get(Materials.Steel), 'M', ItemList.Machine_HV_MicroblockCutter });
     }
 
     private static void registerDistillery() {

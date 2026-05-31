@@ -1203,6 +1203,10 @@ public enum ItemList implements IItemContainer {
     Machine_EV_Cutter,
     Machine_IV_Cutter,
 
+    Machine_LV_MicroblockCutter,
+    Machine_MV_MicroblockCutter,
+    Machine_HV_MicroblockCutter,
+
     Machine_LV_Sifter,
     Machine_MV_Sifter,
     Machine_HV_Sifter,
@@ -2900,6 +2904,7 @@ public enum ItemList implements IItemContainer {
     LargeThermalRefinery,
     MacerationStack,
     IndustrialCuttingMachine,
+    IndustrialMicroblockCutter,
     TreeGrowSimulator,
     LargeSifter,
     IndustrialCokeOven,
